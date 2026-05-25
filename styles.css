@@ -1,0 +1,319 @@
+/* ============================================
+   AI 划词解释助手 - 样式
+   ============================================ */
+
+/* ---- 通用重置 ---- */
+.ai-ex-container * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---- 浮动图标 ---- */
+.ai-ex-icon {
+  position: fixed;
+  z-index: 2147483647;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.ai-ex-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ai-ex-icon:active {
+  transform: scale(0.95);
+}
+
+.ai-ex-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #4F46E5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- 弹窗 ---- */
+.ai-ex-popup {
+  position: fixed;
+  z-index: 2147483646;
+  width: 380px;
+  max-height: 480px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08),
+    0 10px 25px -3px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1f2937;
+  animation: aiExFadeIn 0.2s ease-out;
+}
+
+@keyframes aiExFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- 弹窗头部 ---- */
+.ai-ex-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  flex-shrink: 0;
+}
+
+.ai-ex-popup-header-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.ai-ex-popup-header-title svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #4F46E5;
+  stroke-width: 2;
+}
+
+.ai-ex-popup-close {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ai-ex-popup-close:hover {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.ai-ex-popup-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- 弹窗正文（内容区） ---- */
+.ai-ex-popup-body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 60px;
+}
+
+/* ---- 原文引用 ---- */
+.ai-ex-popup-selected-text {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-left: 3px solid #4F46E5;
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.5;
+  max-height: 72px;
+  overflow-y: auto;
+  word-break: break-all;
+}
+
+/* ---- 加载动画 ---- */
+.ai-ex-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0;
+  gap: 12px;
+}
+
+.ai-ex-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #4F46E5;
+  border-radius: 50%;
+  animation: aiExSpin 0.7s linear infinite;
+}
+
+@keyframes aiExSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-ex-loading-text {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* ---- 解释内容（Markdown 渲染） ---- */
+.ai-ex-content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1f2937;
+}
+
+.ai-ex-content p {
+  margin-bottom: 10px;
+}
+
+.ai-ex-content p:last-child {
+  margin-bottom: 0;
+}
+
+.ai-ex-content strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.ai-ex-content em {
+  font-style: italic;
+}
+
+.ai-ex-content code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  padding: 1px 5px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  color: #7c3aed;
+}
+
+.ai-ex-content pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: #1e293b;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.ai-ex-content pre code {
+  background: transparent;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ai-ex-content ul,
+.ai-ex-content ol {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.ai-ex-content li {
+  margin-bottom: 4px;
+}
+
+.ai-ex-content h1,
+.ai-ex-content h2,
+.ai-ex-content h3,
+.ai-ex-content h4 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.ai-ex-content h1 { font-size: 18px; }
+.ai-ex-content h2 { font-size: 16px; }
+.ai-ex-content h3 { font-size: 15px; }
+.ai-ex-content h4 { font-size: 14px; }
+
+.ai-ex-content blockquote {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #4F46E5;
+  background: #f9fafb;
+  border-radius: 0 6px 6px 0;
+  color: #6b7280;
+}
+
+.ai-ex-content a {
+  color: #4F46E5;
+  text-decoration: none;
+}
+
+.ai-ex-content a:hover {
+  text-decoration: underline;
+}
+
+/* ---- 错误提示 ---- */
+.ai-ex-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  gap: 8px;
+}
+
+.ai-ex-error-text {
+  font-size: 13px;
+  color: #ef4444;
+  text-align: center;
+}
+
+.ai-ex-error-detail {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+  max-width: 300px;
+}
+
+/* ---- 滚动条样式 ---- */
+.ai-ex-popup-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ai-ex-popup-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ai-ex-popup-body::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.ai-ex-popup-body::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
